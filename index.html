@@ -356,6 +356,131 @@
             font-weight: 500;
         }
 
+        /* Tools Grid */
+        .tools-section {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .tool-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 22px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .tool-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+        }
+
+        .tool-card:hover::before {
+            opacity: 0.5;
+        }
+
+        .tool-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            background: var(--accent-dim);
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover .tool-icon {
+            background: var(--accent);
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .tool-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tool-card .tool-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-card .tool-badge {
+            font-size: 0.6rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #22c55e;
+            background: rgba(34, 197, 94, 0.12);
+            padding: 2px 8px;
+            border-radius: 10px;
+            letter-spacing: 0.05em;
+            font-weight: 400;
+        }
+
+        .tool-card .tool-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .tool-card .tool-host {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tool-card .tool-arrow {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translate(-6px, 6px);
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover .tool-arrow {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
         /* WeChat QR Section */
         .wechat-section {
             margin-bottom: 40px;
@@ -672,6 +797,15 @@
                 grid-template-columns: 1fr;
             }
 
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .tool-card {
+                padding: 16px 18px;
+            }
+
             .stats {
                 gap: 24px;
             }
@@ -773,6 +907,75 @@
             <div class="value">yantongxue.cn</div>
         </div>
     </div>
+
+    <section class="tools-section">
+        <h3 class="section-title">Tools · 小工具</h3>
+        <div class="tools-grid">
+            <a href="https://yantongxue.work/audioforge/" class="tool-card" target="_blank">
+                <div class="tool-icon">🎵</div>
+                <div class="tool-body">
+                    <div class="tool-title">AudioForge</div>
+                    <div class="tool-desc">纯浏览器端音频格式转换器，无需上传服务器</div>
+                    <div class="tool-host">yantongxue.work/audioforge</div>
+                </div>
+                <span class="tool-arrow">↗</span>
+            </a>
+            <a href="https://yantongxue.work/protobuf-msg-reader/" class="tool-card" target="_blank">
+                <div class="tool-icon">🧬</div>
+                <div class="tool-body">
+                    <div class="tool-title">Protobuf Reader</div>
+                    <div class="tool-desc">Protocol Buffer 消息在线解析器</div>
+                    <div class="tool-host">yantongxue.work/protobuf-msg-reader</div>
+                </div>
+                <span class="tool-arrow">↗</span>
+            </a>
+            <a href="https://yantongxue.work/mongo-table/" class="tool-card" target="_blank">
+                <div class="tool-icon">🍃</div>
+                <div class="tool-body">
+                    <div class="tool-title">Mongo Table</div>
+                    <div class="tool-desc">MongoDB 文档表格查看器，JSON 一键转表格</div>
+                    <div class="tool-host">yantongxue.work/mongo-table</div>
+                </div>
+                <span class="tool-arrow">↗</span>
+            </a>
+            <a href="https://yantongxue.work/todo/" class="tool-card" target="_blank">
+                <div class="tool-icon">✅</div>
+                <div class="tool-body">
+                    <div class="tool-title">日程记</div>
+                    <div class="tool-desc">点阵台账 · 每日待办清单，完成即盖章</div>
+                    <div class="tool-host">yantongxue.work/todo</div>
+                </div>
+                <span class="tool-arrow">↗</span>
+            </a>
+            <a href="https://yantongxue.work/qrcode.html" class="tool-card" target="_blank">
+                <div class="tool-icon">📷</div>
+                <div class="tool-body">
+                    <div class="tool-title">二维码识别</div>
+                    <div class="tool-desc">浏览器端识别本地图片中的二维码</div>
+                    <div class="tool-host">yantongxue.work/qrcode.html</div>
+                </div>
+                <span class="tool-arrow">↗</span>
+            </a>
+            <a href="https://yantongxue.work/car.html" class="tool-card" target="_blank">
+                <div class="tool-icon">🚗</div>
+                <div class="tool-body">
+                    <div class="tool-title">挪车码</div>
+                    <div class="tool-desc">挪车电话与车牌号展示页</div>
+                    <div class="tool-host">yantongxue.work/car.html</div>
+                </div>
+                <span class="tool-arrow">↗</span>
+            </a>
+            <a href="https://yantongxue.work/lx-shop/" class="tool-card" target="_blank">
+                <div class="tool-icon">🛒</div>
+                <div class="tool-body">
+                    <div class="tool-title">优选商城</div>
+                    <div class="tool-desc">在线商城前端应用</div>
+                    <div class="tool-host">yantongxue.work/lx-shop</div>
+                </div>
+                <span class="tool-arrow">↗</span>
+            </a>
+        </div>
+    </section>
 
     <section class="wechat-section">
         <h3 class="section-title">WeChat Official</h3>
