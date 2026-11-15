@@ -131,6 +131,36 @@
             background: var(--line);
         }
 
+        /* ── About ──────────────────────────── */
+        .about {
+            margin-bottom: 56px;
+            animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+        }
+
+        .about-text {
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            line-height: 1.9;
+        }
+
+        .about-text em {
+            font-style: normal;
+            color: var(--ink);
+        }
+
+        .about-text strong {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .about-motto {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--ink-faint);
+            margin-top: 14px;
+            letter-spacing: 0.06em;
+        }
+
         /* ── Tools ──────────────────────────── */
         .tools {
             animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
@@ -310,9 +340,19 @@
         </div>
         <div>
             <h1>闫同学</h1>
-            <p class="sub">让旷野天空放一片晴 <b>·</b> Tools</p>
+            <p class="sub">Go Developer <b>·</b> Backend Engineer <b>·</b> AI Agent Explorer</p>
         </div>
     </header>
+
+    <section class="about">
+        <h2 class="label">About</h2>
+        <p class="about-text">
+            一个喜欢 <em>把东西做出来、再拆开看看它到底怎么运转</em> 的后端工程师。
+            最近在探索 <strong>LLM、AI Agent 与 Agent Runtime</strong>，
+            平时写写 <strong>AI、Agent 工程、Go 与后端开发</strong> 方面的文章。
+        </p>
+        <p class="about-motto">Keep building. Keep learning. Keep sharing.</p>
+    </section>
 
     <section class="tools">
         <h2 class="label">小工具 · Tools</h2>
@@ -329,7 +369,7 @@
                 <span class="glyph">🧬</span>
                 <span class="text">
                     <span class="name">Protobuf Reader</span>
-                    <span class="desc">Protocol Buffer 消息解析</span>
+                    <span class="desc">Protobuf 文本转 JSON · 纯前端解析</span>
                 </span>
                 <span class="go">↗</span>
             </a>
@@ -345,7 +385,7 @@
                 <span class="glyph">✅</span>
                 <span class="text">
                     <span class="name">日程记</span>
-                    <span class="desc">点阵台账 · 每日待办</span>
+                    <span class="desc">点阵台账 · 完成即盖章，看见自己的节奏</span>
                 </span>
                 <span class="go">↗</span>
             </a>
@@ -363,7 +403,7 @@
     </section>
 
     <footer>
-        <span>© 2026 闫同学</span>
+        <span>© 2026 闫同学 · 让旷野天空放一片晴</span>
         <span>yantongxue.work</span>
     </footer>
 </div>
