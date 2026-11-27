@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>闫同学 · 工具集</title>
-    <meta name="description" content="闫同学的个人主页与在线小工具集">
+    <meta name="description" content="闫同学的个人主页、开源项目与在线小工具集">
     <link rel="icon" href="https://avatars.githubusercontent.com/u/62547564?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,9 +161,130 @@
             letter-spacing: 0.06em;
         }
 
+        /* ── Projects ───────────────────────── */
+        .projects {
+            margin-bottom: 56px;
+            animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+        }
+
+        .project {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin-bottom: 12px;
+            text-decoration: none;
+            color: var(--ink);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project:hover {
+            background: var(--card-hover);
+            border-color: var(--line-strong);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .project .glyph {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            background: var(--accent-soft);
+            flex-shrink: 0;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project:hover .glyph {
+            transform: rotate(-6deg) scale(1.08);
+        }
+
+        .project .text {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .project .head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project .name {
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .project .lang {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border-radius: 100px;
+            padding: 2px 8px;
+            line-height: 1.6;
+        }
+
+        .project .desc {
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+            margin-top: 6px;
+            line-height: 1.65;
+        }
+
+        .project .stats {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--ink-faint);
+        }
+
+        .project .stats span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .project .stats svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+            opacity: 0.75;
+        }
+
+        .project:hover .stats {
+            color: var(--ink-soft);
+        }
+
+        .project .go {
+            color: var(--ink-faint);
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .project:hover .go {
+            color: var(--accent);
+            transform: translate(2px, -2px);
+        }
+
         /* ── Tools ──────────────────────────── */
         .tools {
-            animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+            animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
         }
 
         .grid {
@@ -352,6 +473,73 @@
             平时写写 <strong>AI、Agent 工程、Go 与后端开发</strong> 方面的文章。
         </p>
         <p class="about-motto">Keep building. Keep learning. Keep sharing.</p>
+    </section>
+
+    <section class="projects">
+        <h2 class="label">产品 &amp; 开源项目 · Projects</h2>
+        <a class="project" href="https://github.com/ibarryyan/golang-tips-100" target="_blank" rel="noopener">
+            <span class="glyph">📘</span>
+            <span class="text">
+                <span class="head">
+                    <span class="name">golang-tips-100</span>
+                    <span class="lang">Go</span>
+                </span>
+                <span class="desc">《Go 小技巧 &amp; 易错点 100 例》专栏 · 收集 Coding 过程中的常见坑与技巧，短小精炼，每篇 1~4 个知识点</span>
+                <span class="stats">
+                    <span>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.284a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+                        144
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.8"/><circle cx="12" cy="3" r="1.8"/><circle cx="8" cy="13" r="1.8"/><rect x="3.3" y="4.6" width="1.4" height="3.1"/><rect x="11.3" y="4.6" width="1.4" height="3.1"/><rect x="7.3" y="6.4" width="1.4" height="5"/></svg>
+                        14
+                    </span>
+                </span>
+            </span>
+            <span class="go">↗</span>
+        </a>
+        <a class="project" href="https://github.com/ibarryyan/issue2file" target="_blank" rel="noopener">
+            <span class="glyph">📊</span>
+            <span class="text">
+                <span class="head">
+                    <span class="name">issue2file</span>
+                    <span class="lang">Go</span>
+                </span>
+                <span class="desc">GitHub Issue 导出工具 · 一键导出 Markdown，并支持 AI 分析总结、生成图表与可视化面板</span>
+                <span class="stats">
+                    <span>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.284a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+                        60
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.8"/><circle cx="12" cy="3" r="1.8"/><circle cx="8" cy="13" r="1.8"/><rect x="3.3" y="4.6" width="1.4" height="3.1"/><rect x="11.3" y="4.6" width="1.4" height="3.1"/><rect x="7.3" y="6.4" width="1.4" height="5"/></svg>
+                        2
+                    </span>
+                </span>
+            </span>
+            <span class="go">↗</span>
+        </a>
+        <a class="project" href="https://github.com/ibarryyan/technical-evangelist-skill" target="_blank" rel="noopener">
+            <span class="glyph">📣</span>
+            <span class="text">
+                <span class="head">
+                    <span class="name">technical-evangelist-skill</span>
+                    <span class="lang">Agent Skill</span>
+                </span>
+                <span class="desc">技术布道者 Skill · 把复杂技术讲得对、讲得懂、讲得动：证据分级 + 受众校准 + 采纳阶梯</span>
+                <span class="stats">
+                    <span>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.284a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+                        3
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.8"/><circle cx="12" cy="3" r="1.8"/><circle cx="8" cy="13" r="1.8"/><rect x="3.3" y="4.6" width="1.4" height="3.1"/><rect x="11.3" y="4.6" width="1.4" height="3.1"/><rect x="7.3" y="6.4" width="1.4" height="5"/></svg>
+                        0
+                    </span>
+                </span>
+            </span>
+            <span class="go">↗</span>
+        </a>
     </section>
 
     <section class="tools">
