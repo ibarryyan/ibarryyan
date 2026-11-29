@@ -166,6 +166,11 @@
             color: var(--accent);
         }
 
+        .pbody {
+            min-width: 0;
+            flex: 1;
+        }
+
         .posts .pt {
             font-size: 0.78rem;
             line-height: 1.55;
@@ -173,6 +178,46 @@
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+        }
+
+        .ptag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.56rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            transition: opacity 0.24s ease;
+        }
+
+        .ptag i {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: currentColor;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .ptag.t-ai {
+            color: #b34a10;
+        }
+
+        .ptag.t-dev {
+            color: #3563b8;
+        }
+
+        .ptag.t-life {
+            color: #4b7a55;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .ptag.t-ai { color: #f08a4f; }
+            .ptag.t-dev { color: #7ba3e8; }
+            .ptag.t-life { color: #74a882; }
         }
 
         .wx-follow {
@@ -1000,31 +1045,46 @@
                     <li>
                         <a href="https://mp.weixin.qq.com/s/eC5DK7oyix7QU3qNGMjv1w" target="_blank" rel="noopener">
                             <span class="idx">01</span>
-                            <span class="pt">Star 攒了一堆，要用的时候一个都找不到</span>
+                            <span class="pbody">
+                                <span class="pt">Star 攒了一堆，要用的时候一个都找不到</span>
+                                <span class="ptag t-dev"><i></i>开源 / 产品</span>
+                            </span>
                         </a>
                     </li>
                     <li>
                         <a href="https://mp.weixin.qq.com/s/S-e7DR8TH6-QlEaK65zZHQ" target="_blank" rel="noopener">
                             <span class="idx">02</span>
-                            <span class="pt">多 Agent 协作，别让 AI 互相拆台</span>
+                            <span class="pbody">
+                                <span class="pt">多 Agent 协作，别让 AI 互相拆台</span>
+                                <span class="ptag t-ai"><i></i>AI Agent</span>
+                            </span>
                         </a>
                     </li>
                     <li>
                         <a href="https://mp.weixin.qq.com/s/yBygY6xUv_3zypEX3EsZMw" target="_blank" rel="noopener">
                             <span class="idx">03</span>
-                            <span class="pt">三句话搞个网站，让 WorkBuddy 从设计、上线到开源</span>
+                            <span class="pbody">
+                                <span class="pt">三句话搞个网站，让 WorkBuddy 从设计、上线到开源</span>
+                                <span class="ptag t-ai"><i></i>AI / 实践</span>
+                            </span>
                         </a>
                     </li>
                     <li>
                         <a href="https://mp.weixin.qq.com/s/XROagdBkeLZv6VjziSZx3Q" target="_blank" rel="noopener">
                             <span class="idx">04</span>
-                            <span class="pt">人生需要更多的支点</span>
+                            <span class="pbody">
+                                <span class="pt">人生需要更多的支点</span>
+                                <span class="ptag t-life"><i></i>随笔 / 思考</span>
+                            </span>
                         </a>
                     </li>
                     <li>
                         <a href="https://mp.weixin.qq.com/s/hNfzM_TdPdfM3_pV5ONijQ" target="_blank" rel="noopener">
                             <span class="idx">05</span>
-                            <span class="pt">《Python小技巧&amp;易错点100例》第七篇</span>
+                            <span class="pbody">
+                                <span class="pt">《Python小技巧&amp;易错点100例》第七篇</span>
+                                <span class="ptag t-dev"><i></i>Python / 专栏</span>
+                            </span>
                         </a>
                     </li>
                 </ol>
