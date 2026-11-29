@@ -58,6 +58,284 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
+        .shell {
+            max-width: 1128px;
+            margin: 0 auto;
+            padding: 72px 24px 48px;
+            display: grid;
+            grid-template-columns: minmax(0, 720px) 300px;
+            gap: 60px;
+            align-items: stretch;
+        }
+
+        .main {
+            min-width: 0;
+        }
+
+        /* ── Sidebar ────────────────────────── */
+        .side {
+            min-width: 0;
+            animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+
+        .side-inner {
+            position: sticky;
+            top: 72px;
+        }
+
+        .wx-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px 20px 18px;
+        }
+
+        .wx-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .wx-name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.02rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+        }
+
+        .wx-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.58rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border-radius: 100px;
+            padding: 2px 8px;
+            line-height: 1.6;
+            white-space: nowrap;
+        }
+
+        .wx-sub {
+            font-size: 0.72rem;
+            color: var(--ink-faint);
+            line-height: 1.6;
+            margin-top: 6px;
+        }
+
+        .posts {
+            list-style: none;
+            margin: 16px 0 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .posts li {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .posts li:last-child {
+            border-bottom: none;
+        }
+
+        .posts a {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 11px 2px;
+            text-decoration: none;
+            color: var(--ink-soft);
+            transition: color 0.24s ease, padding-left 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .posts a:hover {
+            color: var(--accent);
+            padding-left: 6px;
+        }
+
+        .posts .idx {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--ink-faint);
+            line-height: 1.85;
+            flex-shrink: 0;
+            transition: color 0.24s ease;
+        }
+
+        .posts a:hover .idx {
+            color: var(--accent);
+        }
+
+        .posts .pt {
+            font-size: 0.78rem;
+            line-height: 1.55;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .wx-follow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 16px;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .wx-follow svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+        }
+
+        .wx-follow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(232, 89, 12, 0.28);
+            filter: brightness(1.04);
+        }
+
+        .wx-follow:active {
+            transform: translateY(0);
+        }
+
+        /* ── QR Modal ───────────────────────── */
+        .wx-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .wx-modal[hidden] {
+            display: none;
+        }
+
+        .wx-modal-mask {
+            position: absolute;
+            inset: 0;
+            background: rgba(20, 20, 18, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            animation: fade 0.24s ease both;
+        }
+
+        .wx-modal-box {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 320px;
+            background: var(--card);
+            border: 1px solid var(--line-strong);
+            border-radius: 22px;
+            padding: 26px 24px 22px;
+            text-align: center;
+            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.28);
+            animation: pop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .wx-modal-box .wx-tag {
+            display: inline-block;
+        }
+
+        .wx-modal-box h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.16rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            margin: 12px 0 4px;
+        }
+
+        .wx-modal-box p {
+            font-size: 0.75rem;
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        .qr-frame {
+            margin: 18px auto 14px;
+            width: 208px;
+            height: 208px;
+            padding: 8px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .wx-modal-foot {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            color: var(--ink-faint) !important;
+            letter-spacing: 0.04em;
+            margin-top: 4px;
+        }
+
+        .wx-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--ink-faint);
+            font-size: 0.95rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.24s ease;
+        }
+
+        .wx-modal-close:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        @keyframes fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
         .wrap {
             max-width: 720px;
             margin: 0 auto;
@@ -457,6 +735,7 @@
             justify-content: space-between;
             letter-spacing: 0.04em;
             animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+            grid-column: 1 / -1;
         }
 
         @keyframes rise {
@@ -475,9 +754,26 @@
             color: var(--accent);
         }
 
+        @media (max-width: 1020px) {
+            .shell {
+                grid-template-columns: 1fr;
+                gap: 44px;
+                max-width: 768px;
+            }
+
+            .side-inner {
+                position: static;
+            }
+
+            .wx-card {
+                max-width: 720px;
+            }
+        }
+
         @media (max-width: 560px) {
-            .wrap {
+            .shell {
                 padding: 48px 20px 40px;
+                gap: 36px;
             }
 
             .hero {
@@ -500,6 +796,11 @@
                 gap: 10px;
             }
 
+            .qr-frame {
+                width: 184px;
+                height: 184px;
+            }
+
             footer {
                 flex-direction: column;
                 gap: 6px;
@@ -508,7 +809,8 @@
     </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
+<div class="main">
     <header class="hero">
         <div class="avatar">
             <img src="https://avatars.githubusercontent.com/u/62547564?v=4" alt="闫同学">
@@ -684,11 +986,104 @@
             <a href="https://cloud.tencent.com/developer/user/7215614" target="_blank">腾讯云</a>
         </div>
     </section>
+</div>
+
+    <aside class="side">
+        <div class="side-inner">
+            <div class="wx-card">
+                <div class="wx-head">
+                    <span class="wx-name">扯编程的淡</span>
+                    <span class="wx-tag">WeChat</span>
+                </div>
+                <p class="wx-sub">公众号文章 · 挑了几篇值得一读的</p>
+                <ol class="posts">
+                    <li>
+                        <a href="https://mp.weixin.qq.com/s/eC5DK7oyix7QU3qNGMjv1w" target="_blank" rel="noopener">
+                            <span class="idx">01</span>
+                            <span class="pt">Star 攒了一堆，要用的时候一个都找不到</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://mp.weixin.qq.com/s/S-e7DR8TH6-QlEaK65zZHQ" target="_blank" rel="noopener">
+                            <span class="idx">02</span>
+                            <span class="pt">多 Agent 协作，别让 AI 互相拆台</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://mp.weixin.qq.com/s/yBygY6xUv_3zypEX3EsZMw" target="_blank" rel="noopener">
+                            <span class="idx">03</span>
+                            <span class="pt">三句话搞个网站，让 WorkBuddy 从设计、上线到开源</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://mp.weixin.qq.com/s/XROagdBkeLZv6VjziSZx3Q" target="_blank" rel="noopener">
+                            <span class="idx">04</span>
+                            <span class="pt">人生需要更多的支点</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://mp.weixin.qq.com/s/hNfzM_TdPdfM3_pV5ONijQ" target="_blank" rel="noopener">
+                            <span class="idx">05</span>
+                            <span class="pt">《Python小技巧&amp;易错点100例》第七篇</span>
+                        </a>
+                    </li>
+                </ol>
+                <button class="wx-follow" type="button" id="wxFollow">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2C4.2 1.2 1.2 3.7 1.2 6.8c0 1.8 1 3.4 2.6 4.4l-.6 2.2 2.5-1.2c.7.2 1.5.3 2.3.3 3.8 0 6.8-2.5 6.8-5.6S11.8 1.2 8 1.2zm-2.4 3c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm4.8 0c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z"/><path d="M11.6 8.1c-2.6 0-4.7 1.7-4.7 3.9s2.1 3.9 4.7 3.9c.5 0 1.1-.1 1.6-.2l1.9.9-.4-1.5c1-.7 1.6-1.8 1.6-3.1 0-2.2-2.1-3.9-4.7-3.9zm-1.7 2.4c.4 0 .8.3.8.8s-.4.8-.8.8-.8-.3-.8-.8 .4-.8.8-.8zm3.4 0c.4 0 .8.3.8.8s-.4.8-.8.8-.8-.3-.8-.8 .4-.8.8-.8z"/></svg>
+                    扫码关注公众号
+                </button>
+            </div>
+        </div>
+    </aside>
 
     <footer>
         <span>© 2026 闫同学 · 让旷野天空放一片晴</span>
         <span>yantongxue.work</span>
     </footer>
 </div>
+
+<div class="wx-modal" id="wxModal" hidden>
+    <div class="wx-modal-mask" data-close></div>
+    <div class="wx-modal-box" role="dialog" aria-modal="true" aria-labelledby="wxModalTitle">
+        <button class="wx-modal-close" type="button" data-close aria-label="关闭">✕</button>
+        <span class="wx-tag">WeChat</span>
+        <h3 id="wxModalTitle">扯编程的淡</h3>
+        <p>微信扫一扫，关注公众号</p>
+        <div class="qr-frame">
+            <img src="img/gzh-qr.jpg" alt="公众号「扯编程的淡」二维码" width="430" height="430">
+        </div>
+        <p class="wx-modal-foot">项目更新 · 踩坑记录 · 后端与 AI 随笔</p>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var modal = document.getElementById('wxModal');
+        var btn = document.getElementById('wxFollow');
+
+        function open() {
+            modal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            var close = modal.querySelector('.wx-modal-close');
+            if (close) close.focus();
+        }
+
+        function close() {
+            modal.hidden = true;
+            document.body.style.overflow = '';
+            if (btn) btn.focus();
+        }
+
+        if (btn) btn.addEventListener('click', open);
+
+        modal.querySelectorAll('[data-close]').forEach(function (el) {
+            el.addEventListener('click', close);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) close();
+        });
+    })();
+</script>
 </body>
 </html>
