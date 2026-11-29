@@ -179,6 +179,7 @@
             text-decoration: none;
             color: var(--ink);
             transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
         }
 
         .project:hover {
@@ -236,10 +237,56 @@
         }
 
         .project .desc {
+            display: block;
+            max-width: 100%;
             font-size: 0.78rem;
             color: var(--ink-soft);
             margin-top: 6px;
             line-height: 1.65;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* 悬浮卡片：说明超出单行时，hover 展开完整介绍 */
+        .project .tip {
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: calc(100% + 12px);
+            z-index: 60;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: var(--ink);
+            color: var(--bg);
+            font-size: 0.78rem;
+            font-weight: 400;
+            line-height: 1.8;
+            white-space: normal;
+            text-align: left;
+            letter-spacing: 0.01em;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.26s;
+            pointer-events: none;
+        }
+
+        .project .tip::after {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 100%;
+            border: 7px solid transparent;
+            border-top-color: var(--ink);
+        }
+
+        .project:hover .tip,
+        .project:focus-visible .tip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
 
         .project .stats {
@@ -333,18 +380,25 @@
 
         .tool .text {
             min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
         }
 
         .tool .name {
             font-size: 0.92rem;
             font-weight: 600;
             letter-spacing: 0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .tool .desc {
+            display: block;
             font-size: 0.75rem;
             color: var(--ink-soft);
-            margin-top: 3px;
             line-height: 1.5;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -484,7 +538,7 @@
                     <span class="name">golang-tips-100</span>
                     <span class="lang">Go</span>
                 </span>
-                <span class="desc">《Go 小技巧 &amp; 易错点 100 例》专栏 · 收集 Coding 过程中的常见坑与技巧，短小精炼，每篇 1~4 个知识点</span>
+                <span class="desc">《Go 小技巧 &amp; 易错点 100 例》专栏 · 收集 Coding 过程中的常见坑与技巧</span>
                 <span class="stats">
                     <span>
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.284a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
@@ -497,6 +551,7 @@
                 </span>
             </span>
             <span class="go">↗</span>
+            <span class="tip">《Go 小技巧 &amp; 易错点 100 例》专栏。收集日常 Coding 过程中的常见坑与技巧，短小精炼，每篇只讲 1~4 个知识点，随手翻一页就能用上。</span>
         </a>
         <a class="project" href="https://github.com/ibarryyan/issue2file" target="_blank" rel="noopener">
             <span class="glyph">📊</span>
@@ -505,7 +560,7 @@
                     <span class="name">issue2file</span>
                     <span class="lang">Go</span>
                 </span>
-                <span class="desc">GitHub Issue 导出工具 · 一键导出 Markdown，并支持 AI 分析总结、生成图表与可视化面板</span>
+                <span class="desc">GitHub Issue 导出工具 · 一键导出 Markdown，并支持 AI 分析总结</span>
                 <span class="stats">
                     <span>
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.284a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
@@ -518,6 +573,7 @@
                 </span>
             </span>
             <span class="go">↗</span>
+            <span class="tip">GitHub Issue 导出工具。一条命令把仓库里的 Issue 批量导出为 Markdown，并支持 AI 自动分析总结、生成图表与可视化面板，适合做项目复盘与需求梳理。</span>
         </a>
         <a class="project" href="https://github.com/ibarryyan/technical-evangelist-skill" target="_blank" rel="noopener">
             <span class="glyph">📣</span>
@@ -526,7 +582,7 @@
                     <span class="name">technical-evangelist-skill</span>
                     <span class="lang">Agent Skill</span>
                 </span>
-                <span class="desc">技术布道者 Skill · 把复杂技术讲得对、讲得懂、讲得动：证据分级 + 受众校准 + 采纳阶梯</span>
+                <span class="desc">技术布道者 Skill · 把复杂技术讲得对、讲得懂、讲得动</span>
                 <span class="stats">
                     <span>
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.284a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
@@ -539,6 +595,7 @@
                 </span>
             </span>
             <span class="go">↗</span>
+            <span class="tip">技术布道者 Skill。把复杂技术讲得对、讲得懂、讲得动：证据分级保证说法站得住，受众校准保证读者听得懂，采纳阶梯保证听完愿意动手试。</span>
         </a>
     </section>
 
@@ -553,11 +610,19 @@
                 </span>
                 <span class="go">↗</span>
             </a>
-            <a class="tool" href="https://yantongxue.work/protobuf-msg-reader/" target="_blank">
-                <span class="glyph">🧬</span>
+            <a class="tool" href="https://yantongxue.work/car-cost-compare/" target="_blank">
+                <span class="glyph">🚗</span>
                 <span class="text">
-                    <span class="name">Protobuf Reader</span>
-                    <span class="desc">Protobuf 文本转 JSON · 纯前端解析</span>
+                    <span class="name">用车成本对比</span>
+                    <span class="desc">油车 / 混动 / 电车，算清每公里花多少</span>
+                </span>
+                <span class="go">↗</span>
+            </a>
+            <a class="tool" href="https://yantongxue.work/md2wechat/" target="_blank">
+                <span class="glyph">📝</span>
+                <span class="text">
+                    <span class="name">行间 XINGJIAN</span>
+                    <span class="desc">公众号 Markdown 排版 · 粘完不用修</span>
                 </span>
                 <span class="go">↗</span>
             </a>
@@ -574,6 +639,14 @@
                 <span class="text">
                     <span class="name">日程记</span>
                     <span class="desc">点阵台账 · 完成即盖章，看见自己的节奏</span>
+                </span>
+                <span class="go">↗</span>
+            </a>
+            <a class="tool" href="https://yantongxue.work/protobuf-msg-reader/" target="_blank">
+                <span class="glyph">🧬</span>
+                <span class="text">
+                    <span class="name">Protobuf Reader</span>
+                    <span class="desc">Protobuf 文本转 JSON · 纯前端解析</span>
                 </span>
                 <span class="go">↗</span>
             </a>
