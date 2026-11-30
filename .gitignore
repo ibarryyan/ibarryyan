@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# IDE 配置
+.idea/
+.vscode/
+
+# WorkBuddy 本地数据（含项目记忆，不对外公开）
+.workbuddy/
+
+# 自动同步产生的备份
+*.bak
