@@ -22,6 +22,19 @@
             --accent: #e8590c;
             --accent-soft: #fff0e6;
             --radius: 18px;
+
+            /* 极光背景色（RGB 分量，配合 alpha 使用） */
+            --fx-1: 240, 82, 40;
+            --fx-2: 246, 176, 62;
+            --fx-3: 228, 88, 150;
+            --fx-4: 98, 116, 240;
+            --fx-a1: 0.52;
+            --fx-a2: 0.34;
+            --fx-a3: 0.40;
+            --fx-a4: 0.42;
+            --fx-grid: rgba(26, 26, 26, 0.045);
+            --fx-veil: rgba(246, 245, 242, 0.18);
+            --spot-strength: 0.3;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -36,6 +49,19 @@
                 --line-strong: #3a3a34;
                 --accent: #ff8b4a;
                 --accent-soft: #33241a;
+
+                /* 暗色下极光更亮、对比更强 */
+                --fx-1: 255, 138, 66;
+                --fx-2: 255, 186, 96;
+                --fx-3: 226, 122, 176;
+                --fx-4: 122, 150, 255;
+                --fx-a1: 0.46;
+                --fx-a2: 0.30;
+                --fx-a3: 0.28;
+                --fx-a4: 0.34;
+                --fx-grid: rgba(236, 236, 234, 0.05);
+                --fx-veil: rgba(20, 20, 18, 0.42);
+                --spot-strength: 0.42;
             }
         }
 
@@ -56,6 +82,133 @@
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            position: relative;
+        }
+
+        /* ── 背景特效层 ─────────────────────── */
+        .bg-fx {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(120% 90% at 12% -10%, rgba(var(--fx-2), 0.16), transparent 62%),
+                radial-gradient(100% 80% at 92% 8%, rgba(var(--fx-3), 0.14), transparent 60%),
+                var(--bg);
+        }
+
+        .bg-fx span {
+            position: absolute;
+            display: block;
+            border-radius: 50%;
+            filter: blur(72px);
+            will-change: transform;
+            transform: translateZ(0);
+        }
+
+        .bg-fx .b1 {
+            width: 58vw;
+            height: 58vw;
+            left: -14vw;
+            top: -20vw;
+            background: radial-gradient(circle at 50% 50%, rgba(var(--fx-1), var(--fx-a1)), rgba(var(--fx-1), 0) 62%);
+            animation: aurora-a 24s ease-in-out infinite alternate;
+        }
+
+        .bg-fx .b2 {
+            width: 48vw;
+            height: 48vw;
+            right: -12vw;
+            top: 8vh;
+            background: radial-gradient(circle at 50% 50%, rgba(var(--fx-4), var(--fx-a4)), rgba(var(--fx-4), 0) 60%);
+            animation: aurora-b 31s ease-in-out infinite alternate;
+        }
+
+        .bg-fx .b3 {
+            width: 46vw;
+            height: 46vw;
+            left: 18vw;
+            bottom: -24vw;
+            background: radial-gradient(circle at 50% 50%, rgba(var(--fx-3), var(--fx-a3)), rgba(var(--fx-3), 0) 62%);
+            animation: aurora-c 27s ease-in-out infinite alternate;
+        }
+
+        .bg-fx .b4 {
+            width: 34vw;
+            height: 34vw;
+            right: 8vw;
+            bottom: -14vw;
+            background: radial-gradient(circle at 50% 50%, rgba(var(--fx-2), var(--fx-a2)), rgba(var(--fx-2), 0) 60%);
+            animation: aurora-d 22s ease-in-out infinite alternate;
+        }
+
+        /* 细网格：只在页面上部渐显，避免整屏噪点 */
+        .bg-fx .bg-grid {
+            inset: 0;
+            border-radius: 0;
+            filter: none;
+            background-image:
+                linear-gradient(to right, var(--fx-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--fx-grid) 1px, transparent 1px);
+            background-size: 64px 64px;
+            -webkit-mask-image: radial-gradient(120% 70% at 50% 0%, #000 0%, transparent 78%);
+            mask-image: radial-gradient(120% 70% at 50% 0%, #000 0%, transparent 78%);
+        }
+
+        /* 覆盖一层底色：上弱下强，保证正文对比度 */
+        .bg-fx .bg-veil {
+            inset: 0;
+            border-radius: 0;
+            filter: none;
+            background: var(--fx-veil);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 34%, #000 72%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 34%, #000 72%);
+        }
+
+        /* 跟随指针的柔光 */
+        .spotlight {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            background: radial-gradient(
+                420px circle at var(--mx, 50%) var(--my, 20%),
+                rgba(var(--fx-1), var(--spot-strength)),
+                rgba(var(--fx-4), 0.14) 45%,
+                transparent 68%
+            );
+            mix-blend-mode: normal;
+        }
+
+        body.fx-ready .spotlight {
+            opacity: 1;
+        }
+
+        @keyframes aurora-a {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            50%  { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+            100% { transform: translate3d(2vw, 9vh, 0) scale(1.04); }
+        }
+
+        @keyframes aurora-b {
+            0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+            50%  { transform: translate3d(-5vw, 7vh, 0) scale(0.94); }
+            100% { transform: translate3d(-9vw, 2vh, 0) scale(1.1); }
+        }
+
+        @keyframes aurora-c {
+            0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+            50%  { transform: translate3d(-7vw, -6vh, 0) scale(1.14); }
+            100% { transform: translate3d(3vw, -10vh, 0) scale(1); }
+        }
+
+        @keyframes aurora-d {
+            0%   { transform: translate3d(0, 0, 0) scale(1.08); }
+            50%  { transform: translate3d(-4vw, -8vh, 0) scale(0.92); }
+            100% { transform: translate3d(5vw, -3vh, 0) scale(1.06); }
         }
 
         .shell {
@@ -85,9 +238,13 @@
 
         .wx-card {
             background: var(--card);
+            background: color-mix(in srgb, var(--card) 78%, transparent);
             border: 1px solid var(--line);
             border-radius: var(--radius);
             padding: 20px 20px 18px;
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            backdrop-filter: blur(18px) saturate(140%);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.055);
         }
 
         .wx-head {
@@ -396,14 +553,152 @@
             animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
+        /* 头像 + 旋转光环（多层：光晕 / 描边 / 虚线轨道 / 绕行光点） */
+        .avatar-ring {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        /* 呼吸光晕 */
+        .avatar-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                rgba(var(--fx-1), 0.95),
+                rgba(var(--fx-2), 0.85),
+                rgba(var(--fx-3), 0.9),
+                rgba(var(--fx-4), 0.95),
+                rgba(var(--fx-1), 0.95)
+            );
+            animation: spin 9s linear infinite, breathe 4.5s ease-in-out infinite;
+            filter: blur(14px);
+            opacity: 0.55;
+        }
+
+        /* 旋转渐变描边 */
+        .avatar-ring::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            padding: 2px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(var(--fx-1), 1),
+                rgba(var(--fx-2), 1),
+                rgba(var(--fx-3), 1),
+                rgba(var(--fx-4), 1),
+                rgba(var(--fx-1), 1)
+            );
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            animation: spin 7s linear infinite;
+            opacity: 0.9;
+        }
+
+        /* 反向慢转的虚线轨道 */
+        .orbit-ring {
+            position: absolute;
+            inset: -16px;
+            border-radius: 50%;
+            border: 1px dashed rgba(var(--fx-1), 0.38);
+            pointer-events: none;
+            animation: spin 26s linear infinite reverse;
+        }
+
+        /* 绕行光点 */
+        .orbit {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .orbit i {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            width: 7px;
+            height: 7px;
+            margin-left: -3.5px;
+            border-radius: 50%;
+            background: rgba(var(--fx-1), 1);
+            box-shadow: 0 0 10px 3px rgba(var(--fx-1), 0.7);
+        }
+
+        .orbit-1 {
+            animation: spin 6.5s linear infinite;
+        }
+
+        .orbit-2 {
+            animation: spin 11s linear infinite reverse;
+        }
+
+        .orbit-2 i {
+            top: -13px;
+            width: 5px;
+            height: 5px;
+            margin-left: -2.5px;
+            background: rgba(var(--fx-4), 1);
+            box-shadow: 0 0 10px 3px rgba(var(--fx-4), 0.7);
+        }
+
         .avatar {
-            width: 88px;
-            height: 88px;
-            border-radius: 28px;
+            position: relative;
+            z-index: 1;
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
             overflow: hidden;
             flex-shrink: 0;
             border: 1px solid var(--line-strong);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            background: var(--card);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+        }
+
+        /* 头像表面掠过的反光 */
+        .avatar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.34) 50%, transparent 60%);
+            transform: translateX(-130%);
+            animation: glint 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .avatar-ring:hover .avatar {
+            transform: scale(1.07) rotate(-4deg);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 0.78; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes glint {
+            0%, 55% { transform: translateX(-130%); }
+            85%, 100% { transform: translateX(130%); }
         }
 
         .avatar img {
@@ -416,9 +711,52 @@
         .hero h1 {
             font-family: 'Noto Serif SC', serif;
             font-weight: 900;
-            font-size: 2.2rem;
+            font-size: 2.6rem;
             letter-spacing: 0.02em;
-            line-height: 1.2;
+            line-height: 1.15;
+            background: linear-gradient(
+                105deg,
+                var(--ink) 0%,
+                var(--ink) 34%,
+                rgba(var(--fx-1), 1) 46%,
+                rgba(var(--fx-2), 1) 50%,
+                rgba(var(--fx-4), 1) 55%,
+                var(--ink) 66%,
+                var(--ink) 100%
+            );
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--ink);
+            filter: drop-shadow(0 3px 18px rgba(var(--fx-1), 0.22));
+            animation: sheen 7s linear infinite;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .hero h1 {
+                background: linear-gradient(
+                    105deg,
+                    var(--ink) 0%,
+                    var(--ink) 34%,
+                    var(--accent) 46%,
+                    rgba(var(--fx-2), 1) 50%,
+                    rgba(var(--fx-4), 1) 55%,
+                    var(--ink) 66%,
+                    var(--ink) 100%
+                );
+                background-size: 250% 100%;
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                filter: drop-shadow(0 3px 22px rgba(var(--fx-4), 0.3));
+            }
+        }
+
+        @keyframes sheen {
+            0%   { background-position: 100% 50%; }
+            55%  { background-position: 0% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .hero .sub {
@@ -495,6 +833,7 @@
             align-items: flex-start;
             gap: 16px;
             background: var(--card);
+            background: color-mix(in srgb, var(--card) 80%, transparent);
             border: 1px solid var(--line);
             border-radius: var(--radius);
             padding: 20px 22px;
@@ -503,10 +842,44 @@
             color: var(--ink);
             transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
+            -webkit-backdrop-filter: blur(16px) saturate(135%);
+            backdrop-filter: blur(16px) saturate(135%);
+        }
+
+        /* 卡片上的流光边框：hover 时从左上扫过 */
+        .project::before,
+        .tool::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(
+                120deg,
+                transparent 20%,
+                rgba(var(--fx-1), 0.55) 45%,
+                rgba(var(--fx-4), 0.5) 60%,
+                transparent 82%
+            );
+            background-size: 220% 220%;
+            background-position: 130% 50%;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease, background-position 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .project:hover::before,
+        .tool:hover::before {
+            opacity: 1;
+            background-position: 0% 50%;
         }
 
         .project:hover {
-            background: var(--card-hover);
+            background: color-mix(in srgb, var(--card) 92%, transparent);
             border-color: var(--line-strong);
             transform: translateY(-3px);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
@@ -668,6 +1041,7 @@
             align-items: center;
             gap: 14px;
             background: var(--card);
+            background: color-mix(in srgb, var(--card) 80%, transparent);
             border: 1px solid var(--line);
             border-radius: var(--radius);
             padding: 18px 20px;
@@ -675,10 +1049,12 @@
             color: var(--ink);
             transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
+            -webkit-backdrop-filter: blur(16px) saturate(135%);
+            backdrop-filter: blur(16px) saturate(135%);
         }
 
         .tool:hover {
-            background: var(--card-hover);
+            background: color-mix(in srgb, var(--card) 92%, transparent);
             border-color: var(--line-strong);
             transform: translateY(-3px);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
@@ -794,6 +1170,33 @@
             }
         }
 
+        /* 浏览器不支持毛玻璃时回退为不透明卡片，避免文字透背景 */
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .wx-card,
+            .project,
+            .tool {
+                background: var(--card);
+            }
+        }
+
+        /* 尊重系统的「减少动态效果」设置 */
+        @media (prefers-reduced-motion: reduce) {
+            .bg-fx span,
+            .hero h1,
+            .avatar-ring,
+            .avatar-ring::before,
+            .avatar-ring::after,
+            .orbit,
+            .orbit-ring,
+            .avatar::after {
+                animation: none !important;
+            }
+
+            .bg-fx span {
+                filter: blur(60px);
+            }
+        }
+
         ::selection {
             background: var(--accent-soft);
             color: var(--accent);
@@ -827,13 +1230,40 @@
             }
 
             .hero h1 {
-                font-size: 1.7rem;
+                font-size: 1.9rem;
             }
 
             .avatar {
-                width: 72px;
-                height: 72px;
-                border-radius: 22px;
+                width: 76px;
+                height: 76px;
+                border-radius: 50%;
+            }
+
+            .avatar-ring {
+                width: 96px;
+                height: 96px;
+            }
+
+            .avatar-ring::before {
+                border-radius: 50%;
+                filter: blur(10px);
+            }
+
+            .avatar-ring::after {
+                border-radius: 50%;
+            }
+
+            .orbit-ring {
+                inset: -12px;
+                border-radius: 50%;
+            }
+
+            .orbit i {
+                top: -12px;
+            }
+
+            .orbit-2 i {
+                top: -10px;
             }
 
             .grid {
@@ -854,11 +1284,25 @@
     </style>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true">
+    <span class="b1"></span>
+    <span class="b2"></span>
+    <span class="b3"></span>
+    <span class="b4"></span>
+    <span class="bg-grid"></span>
+    <span class="bg-veil"></span>
+</div>
+<div class="spotlight" aria-hidden="true"></div>
 <div class="shell">
 <div class="main">
     <header class="hero">
-        <div class="avatar">
-            <img src="https://avatars.githubusercontent.com/u/62547564?v=4" alt="闫同学">
+        <div class="avatar-ring">
+            <span class="orbit-ring" aria-hidden="true"></span>
+            <span class="orbit orbit-1" aria-hidden="true"><i></i></span>
+            <span class="orbit orbit-2" aria-hidden="true"><i></i></span>
+            <div class="avatar">
+                <img src="https://avatars.githubusercontent.com/u/62547564?v=4" alt="闫同学">
+            </div>
         </div>
         <div>
             <h1>闫同学</h1>
@@ -920,7 +1364,7 @@
                 </span>
             </span>
             <span class="go">↗</span>
-            <span class="tip">《Go 小技巧 &amp; 易错点 100 例》专栏。收集日常 Coding 过程中的常见坑与技巧，短小精炼，每篇只讲 1~4 个知识点，随手翻一页就能用上。</span>
+            <span class="tip">《Go 小技巧 &amp; 易错点 100 例》专栏。收集日常 Coding 过程中的常见坑与技巧，短小精炼，每篇只讲 1~4 个知识点，随手翻一页就能用上。在线版可直接访问 golangtips.yantongxue.work，支持按编号、关键词与难度检索全部 120 条知识点。</span>
         </a>
         <a class="project" href="https://github.com/ibarryyan/issue2file" target="_blank" rel="noopener">
             <span class="glyph">📊</span>
@@ -1003,6 +1447,14 @@
                 </span>
                 <span class="go">↗</span>
             </a>
+            <a class="tool" href="https://yantongxue.work/time-convert/" target="_blank">
+                <span class="glyph">⏱️</span>
+                <span class="text">
+                    <span class="name">时间转换器</span>
+                    <span class="desc">时间戳 ⇄ 日期 · 多时区对照</span>
+                </span>
+                <span class="go">↗</span>
+            </a>
             <a class="tool" href="https://yantongxue.work/todo/" target="_blank">
                 <span class="glyph">✅</span>
                 <span class="text">
@@ -1025,10 +1477,11 @@
     <section class="elsewhere">
         <h2 class="label">Elsewhere</h2>
         <div class="row">
-            <a href="https://github.com/ibarryyan" target="_blank">GitHub</a>
-            <a href="https://juejin.cn/user/990022531286247" target="_blank">掘金</a>
-            <a href="https://ibarryyan.blog.csdn.net/" target="_blank">CSDN</a>
-            <a href="https://cloud.tencent.com/developer/user/7215614" target="_blank">腾讯云</a>
+            <a href="https://github.com/ibarryyan" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://juejin.cn/user/990022531286247" target="_blank" rel="noopener">掘金</a>
+            <a href="https://ibarryyan.blog.csdn.net/" target="_blank" rel="noopener">CSDN</a>
+            <a href="https://cloud.tencent.com/developer/user/7215614" target="_blank" rel="noopener">腾讯云</a>
+            <a href="https://golangtips.yantongxue.work/" target="_blank" rel="noopener">Go 小技巧 100 例</a>
         </div>
     </section>
 </div>
@@ -1164,6 +1617,38 @@
 </div>
 
 <script>
+    /* 背景跟随光斑：指针移动时柔和跟随，触屏与低性能设备自动降级 */
+    (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (reduce || !fine) return;
+
+        var tx = 50, ty = 20, cx = 50, cy = 20, running = false;
+
+        function frame() {
+            cx += (tx - cx) * 0.085;
+            cy += (ty - cy) * 0.085;
+            document.documentElement.style.setProperty('--mx', cx + '%');
+            document.documentElement.style.setProperty('--my', cy + '%');
+            if (Math.abs(tx - cx) < 0.4 && Math.abs(ty - cy) < 0.4) {
+                running = false;
+                return;
+            }
+            requestAnimationFrame(frame);
+        }
+
+        window.addEventListener('pointermove', function (e) {
+            tx = (e.clientX / window.innerWidth) * 100;
+            ty = (e.clientY / window.innerHeight) * 100;
+            if (!running) {
+                running = true;
+                requestAnimationFrame(frame);
+            }
+        }, { passive: true });
+
+        document.body.classList.add('fx-ready');
+    })();
+
     (function () {
         var modal = document.getElementById('wxModal');
         var btn = document.getElementById('wxFollow');
